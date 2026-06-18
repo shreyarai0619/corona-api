@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>COVID-19 Global Dashboard</title>
+    <link rel="stylesheet" href="./assets/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1>🌍 COVID-19 Global Dashboard</h1>
+            <p class="subtitle">Real-time coronavirus statistics worldwide</p>
+        </header>
+
+        <!-- Global Statistics -->
+        <section class="global-stats">
+            <div class="stat-card confirmed">
+                <h3>Confirmed Cases</h3>
+                <p class="stat-number" id="globalCases">0</p>
+            </div>
+            <div class="stat-card recovered">
+                <h3>Recovered</h3>
+                <p class="stat-number" id="globalRecovered">0</p>
+            </div>
+            <div class="stat-card deaths">
+                <h3>Deaths</h3>
+                <p class="stat-number" id="globalDeaths">0</p>
+            </div>
+            <div class="stat-card active">
+                <h3>Active Cases</h3>
+                <p class="stat-number" id="globalActive">0</p>
+            </div>
+        </section>
+
+        <!-- Search and Filter -->
+        <section class="search-section">
+            <input 
+                type="text" 
+                id="searchInput" 
+                class="search-box" 
+                placeholder="🔍 Search country by name..."
+            >
+            <select id="sortSelect" class="sort-dropdown">
+                <option value="cases">Sort by Cases</option>
+                <option value="recovered">Sort by Recovered</option>
+                <option value="deaths">Sort by Deaths</option>
+                <option value="active">Sort by Active Cases</option>
+            </select>
+        </section>
+
+        <!-- Loading Spinner -->
+        <div id="loadingSpinner" class="loading">
+            <div class="spinner"></div>
+            <p>Loading data...</p>
+        </div>
+
+        <!-- Countries Table -->
+        <section class="table-section">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Flag</th>
+                        <th>Country</th>
+                        <th>Cases</th>
+                        <th>Recovered</th>
+                        <th>Deaths</th>
+                        <th>Active</th>
+                        <th>Cases/1M</th>
+                    </tr>
+                </thead>
+                <tbody id="tableBody"></tbody>
+            </table>
+        </section>
+
+        <!-- No Results Message -->
+        <div id="noResults" class="no-results">
+            <p>No countries found. Try a different search.</p>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Data source: disease.sh API | Last updated: <span id="lastUpdated"></span></p>
+        </footer>
+    </div>
+
+    <script src="./js/script.js"></script>
+</body>
+</html>
